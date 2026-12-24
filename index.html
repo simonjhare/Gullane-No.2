@@ -57,11 +57,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #credit a{color:#fff}#credit .mapboxgl-ctrl-logo{flex:none}
 #cap{max-width:calc(100vw - 32px)}
 @media(max-width:1000px){:root{--base:calc(44px + env(safe-area-inset-bottom))}#credit{font-size:12px;line-height:1.25;bottom:calc(6px + env(safe-area-inset-bottom))}}
-@media(max-width:600px){:root{--base:calc(58px + env(safe-area-inset-bottom))}#tiles{grid-template-columns:repeat(9,minmax(0,1fr))}#tiles button{height:44px}#bar{bottom:calc(var(--base) + 97px)}#cap,#toast{bottom:calc(var(--base) + 157px)}#go,#turn{padding:0 11px}#track span b{font-size:13px}#title b{font-size:34px}#title h1{font-size:18px}#title p{font-size:14px}#cap h2{font-size:25px}#credit{font-size:12px;line-height:1.25;bottom:calc(6px + env(safe-area-inset-bottom))}#side{top:calc(84px + env(safe-area-inset-top));right:auto;left:16px}}
+/* phones, upright or on their side: commentary sits in the header, one row of tiles, clear view between */
+@media(max-width:600px),(max-height:500px){
+:root{--base:calc(24px + env(safe-area-inset-bottom));--gap:12px;--sw:48px;--tw:calc(100vw - 2*var(--gap) - 52px - var(--sw))}
+:root:has(#photoBtn:not([hidden])){--sw:110px}
+#title,#cap,#side{top:calc(10px + env(safe-area-inset-top))}
+#title{left:calc(var(--gap) + env(safe-area-inset-left))}#title b{width:52px;padding:0;font-size:30px;display:grid;place-items:center}
+#title div{width:var(--tw);min-height:54px;padding:7px 8px 7px 12px}#title h1{font-size:18px}#title p{font-size:14px;line-height:1.25}
+#cap{left:calc(var(--gap) + 52px + env(safe-area-inset-left));bottom:auto;width:var(--tw);max-width:none;min-height:54px;transform:none!important}
+#cap i{width:6px;flex:none}#cap div{padding:6px 8px 7px 8px}#cap h2{font-size:18px;line-height:1.2}#cap p{font-size:14px;line-height:1.25;margin:0}
+#side{right:calc(var(--gap) + env(safe-area-inset-right));left:auto;gap:2px}#side button{height:54px;padding:0;width:44px;font-size:0}
+#aboutBtn::after{content:"i";font:700 20px/1 Georgia,serif}#photoBtn{width:60px!important}#photoBtn::after{content:"Photo";font-size:15px;font-weight:700}
+#bar{left:calc(var(--gap) + env(safe-area-inset-left));right:calc(var(--gap) + env(safe-area-inset-right));bottom:calc(var(--base) + 50px);height:46px}
+#play{width:44px;height:46px;padding:0}#track{height:46px;margin-right:8px}#track span{font-size:11.5px;letter-spacing:-.01em}#go,#turn{height:46px;padding:0 13px}#go span,#turn span{display:none}#rail{gap:9px}#rail input{height:46px}
+#tiles{left:0;right:0;display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;padding:0 calc(var(--gap) + env(safe-area-inset-right)) 0 calc(var(--gap) + env(safe-area-inset-left))}#tiles::-webkit-scrollbar{display:none}
+#tiles button{flex:1 0 44px;height:44px;font-size:20px}
+#toast{bottom:calc(var(--base) + 108px)}#credit{left:calc(var(--gap) + env(safe-area-inset-left));right:calc(var(--gap) + env(safe-area-inset-right));font-size:11px;line-height:1.2;bottom:calc(5px + env(safe-area-inset-bottom));white-space:nowrap;gap:6px}#credit .src{display:none}
+#tag,.mk{font-size:14px}.mk.mid{font-size:16px}
+}
+@media(max-height:500px){:root{--tw:330px!important}#tiles button{height:40px;flex-basis:36px}#bar{bottom:calc(var(--base) + 45px)}}
 </style>
 <div id="tag"></div>
 <section id="cap" class="panel off" aria-live="polite"><i></i><div><h2></h2><p></p></div></section>
-<div id="bar" class="panel" data-m="fly"><button id="play" aria-label="Pause"></button><div id="track"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Flyover position"></div><button id="go">Explore hole</button><label id="rail">Tee<input id="slide" type="range" min="0" max="1000" value="1000" aria-label="Position along the hole">Green</label><button id="turn">Turn round</button></div>
+<div id="bar" class="panel" data-m="fly"><button id="play" aria-label="Pause"></button><div id="track"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Flyover position"></div><button id="go">Explore<span> hole</span></button><label id="rail">Tee<input id="slide" type="range" min="0" max="1000" value="1000" aria-label="Position along the hole">Green</label><button id="turn">Turn<span> round</span></button></div>
 <nav id="tiles" aria-label="Holes"></nav><div id="toast" role="status"></div>
 <div id="credit"></div>
 <style>
@@ -74,7 +92,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 <p>The ground, bushes and green contours come from an airborne laser survey with a height for every metre of ground. Contour lines are 10 cm apart. They show the overall slope, not every subtle break, and any work on the green since the survey will be missing.</p>
 <p><b>Yellow lines</b> cross the fairway where the tee shot lands and 25 yards either side. <b>Sand labels</b> give the yards to reach a bunker and to clear it, in a straight line on the flat, ignoring any rise or drop. They are measured from the back tee. Once a bunker is past a landing zone, the label has a side stripe and is measured from the middle yellow line of that zone instead. The second set of yellow lines on a par 5 is measured from the first landing spot.</p>
 <p>The hole layout and bunkers are from OpenStreetMap, corrected where the aerial photo shows a bunker has changed. Mapped distances can differ a little from the card.</p>
-<p>The shots are a made-up par, with a drive of about 230 yards where the hole allows. Ball height is an estimate. Each putt is rolled over the surveyed slope at a stimp of 10.</p>
+<p>The shots are a made-up par, with a 245-yard drive including roll, or a shorter lay-up where a bunker, the end of the fairway, trees or a short hole calls for it. Ball height is an estimate. Each putt is rolled over the surveyed slope at a stimp of 10.</p>
 <p>Survey: Crown copyright Scottish Government, SEPA and Scottish Water (2012). Layout: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
 <div class="row"><button data-close>Close</button></div></dialog>
 <dialog id="setup"><h2>Turn on the aerial photos</h2>
@@ -83,7 +101,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 <div id="err" role="alert"></div>
 <div class="row"><button id="save">Load photos</button><button class="alt" id="forget">Forget token</button><button class="alt" data-close>Use drawn turf</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>const PHOTO=true,BUILT=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],BUILD="2d5396bd";</script>
+<script>const PHOTO=true,BUILT=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],BUILD="ab0043b2";</script>
 <script>
 (async()=>{
 const $=i=>document.getElementById(i),asked=+(location.hash.match(/\d+/)||[])[0],HOLE_N=BUILT.includes(asked)?asked:BUILT[0];
@@ -91,6 +109,7 @@ let tm;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');c
 $('num').textContent=HOLE_N;
 for(let i=1;i<=18;i++){const b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','Hole '+i);if(!BUILT.includes(i))b.setAttribute('aria-disabled','true');if(i===HOLE_N)b.setAttribute('aria-current','true');
  b.onclick=()=>{if(i===HOLE_N)return window.__replay&&__replay();if(!BUILT.includes(i))return toast('Hole '+i+' is not built yet');location.hash='hole-'+i;location.reload()};$('tiles').append(b)}
+{const q=$('tiles'),c=q.querySelector('[aria-current]');q.scrollLeft=c.offsetLeft-(q.clientWidth-c.offsetWidth)/2}
 let D;try{const q=await fetch('holes/'+HOLE_N+'.json?v='+BUILD);if(!q.ok)throw 0;D=await q.json()}catch{$('facts').textContent='Could not load this hole. Refresh to try again.';return}
 $('facts').textContent=`Par ${D.par}, ${D.card} yards`+(D.drop?`, ${Math.abs(D.drop)} m ${D.drop>0?'downhill':'uphill'}`:'');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -212,7 +231,7 @@ function state(t){
  const rev=ss(t1-1.6,t1-.2,t)*.55+ss(t3-.3,t3+1.6,t)*.45;
  mats.inner.uniforms.heat.value=rev;contours.forEach((c,i)=>c.material.uniforms.op.value=.95*ss(i/contours.length*.35,.35+i/contours.length*.35,rev));rim.material.uniforms.op.value=.7*rev;arrM.opacity=.8*ss(.6,1,rev);
  return{bp,cur}}
-let mode='fly',ex=0,look0=V(0,0,0),flip=0;const E={x:0,y:0,yaw:0,el:.4,d:60,z:0},Q={...E};
+let fit=1,mode='fly',ex=0,look0=V(0,0,0),flip=0;const E={x:0,y:0,yaw:0,el:.4,d:60,z:0},Q={...E};
 const Ln=D.line,Ls=[0];Ln.forEach((p,i)=>i&&Ls.push(Ls[i-1]+Math.hypot(p[0]-Ln[i-1][0],p[1]-Ln[i-1][1])));const LL=Ls[Ls.length-1];
 const onLine=s=>{s=clamp(s,0,LL);let i=1;while(i<Ls.length-1&&Ls[i]<s)i++;const k=(s-Ls[i-1])/(Ls[i]-Ls[i-1]);return[Ln[i-1][0]+(Ln[i][0]-Ln[i-1][0])*k,Ln[i-1][1]+(Ln[i][1]-Ln[i-1][1])*k]};
 const nearest=(x,y)=>{let b=1e9,s=0,q=Ln[0];Ln.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<b){b=d;s=Ls[i];q=p}});return{b,s,q}};
@@ -240,6 +259,7 @@ function place(){
  if(rs&&t<TL+.6){const b=ss(TL-.6,TL+.6,t),v=rs.map(f=>f(t)),c=V(v[0],v[2],-v[1]),l=V(v[3],v[5],-v[4]).lerp(ballP,(()=>{const s=full.find((s,i)=>i<full.length-1&&t>=s.t&&t<full[i+1].t);return s?.38*ss(s.t,s.t+2,t)*(1-ss(s.t+s.dur-.6,s.t+s.dur+1.4,t)):0})());
   if(drag.yaw||drag.pitch||drag.zoom!==1){c.sub(l);const r=Math.hypot(c.x,c.z),R=c.length()*drag.zoom,a=Math.atan2(-c.z,c.x)+drag.yaw,e=clamp(Math.atan2(c.y,r)+drag.pitch,.03,1.5);c.set(Math.cos(a)*R*Math.cos(e),R*Math.sin(e),-Math.sin(a)*R*Math.cos(e)).add(l)}
   cam.position.copy(c.lerp(cam.position,b));look.copy(l.lerp(look,b))}
+ if(fit>1)cam.position.sub(look).multiplyScalar(1+(fit-1)*ss(t3-1.5,t3+2.5,t)).add(look);
  cam.position.y=Math.max(cam.position.y,ground(cam.position.x,-cam.position.z)+1.6);cam.lookAt(look);look0.copy(look);cam.updateMatrixWorld()}
 const pv=V(0,0,0);
 function labels(){const W=innerWidth,HH=innerHeight,put=[],L2=[];
@@ -254,6 +274,7 @@ function props(c){
  for(let i=0;i<fp.count;i++){const u=(f0[i*3]+.575)/1.15;fp.array[i*3]=u*1.15;fp.array[i*3+1]=f0[i*3+1]+FL-.4-u*u*.12+Math.sin(u*4-c*5)*.05*u;fp.array[i*3+2]=Math.sin(u*5.5-c*6)*.13*u}fp.needsUpdate=true;flag.rotation.y=.35}
 // ---- captions
 const cap=$('cap'),tag=$('tag'),fmt=n=>Math.round(n);
+const phone=()=>innerWidth<=600||innerHeight<=500;
 function hud(){
  const fs_=full.find((s,i)=>t>=s.t&&t<(i<full.length-1?full[i+1].t-1.2:t1-.5));let c=['','',''];const g0=D.gz;
  if(mode==='explore'){const p=Math.round(Math.hypot(E.x-px,E.y-py)/.9144),q=Math.round(Math.hypot(E.x-D.tee[0],E.y-D.tee[1])/.9144);c=[p<4?'At the pin':p+' yards to the pin',(q<4?'On the back tee.':q+' from the back tee.')+' Drag to move, pinch to zoom, twist to turn.','ex']}
@@ -262,11 +283,12 @@ function hud(){
  else if(t>=t1&&t<t2-.3)c=['First putt',putts[0].a+', '+putts[0].b,'putt'];
  else if(t>=t2&&t<t3)c=['Second putt',putts[1].a+'. '+putts[1].b,'putt'];
  else if(t>=t3+.6&&t<END-1)c=['The green',`Lines every 10 cm. ${fmt((g0[1]-g0[0])*100)} cm from low (blue) to high (red)`,'green'];
+ if(phone()&&c[0])c[1]=c[1].replace(/^(\d+) yards, (\d+) yards of carry, peaking (\d+) yards up/,'$1 yds, $2 carry, $3 yds high').replace(' Drag to move, pinch to zoom, twist to turn.',' Drag, pinch or twist.').replace(/^Yellow lines: landing zone\..*/,D.hazards.length?'Yellow: landing zone. Other labels: yards to reach and clear hazards':'Yellow lines: landing zone');
  const k=c.join('|');if(k!==wasCap){wasCap=k;cap.classList.toggle('off',!c[0]);if(c[0]){cap.querySelector('h2').textContent=c[0];cap.querySelector('p').textContent=c[1];cap.classList.toggle('putt',c[2]==='putt');cap.classList.toggle('green',c[2]==='green');cap.classList.toggle('ex',c[2]==='ex')}}
  const v=pin.clone();v.y+=FL+.6;const yds=fmt(Math.hypot(ballP.x-pin.x,ballP.z-pin.z)/.9144);v.project(cam);const on=mode==='fly'&&v.z<1&&t<TL+6*q8&&Math.abs(v.x)<1;tag.style.opacity=on?1-ss(TL+4.5*q8,TL+5.8*q8,t):0;
  if(on){tag.textContent=(yds<1?1:yds)+' yards';tag.style.transform=`translate(${(v.x*.5+.5)*innerWidth}px,${(-v.y*.5+.5)*innerHeight-24}px) translate(-50%,-100%)`}
  parts.forEach((p,i)=>spans[i].style.setProperty('--p',clamp((t-p[1])/(p[2]-p[1]))*100+'%'));if(document.activeElement!==seek||playing)seek.value=t/END*1000;seek.setAttribute('aria-valuetext',parts.find(p=>t<=p[2])[0])}
-const track=$('track'),seek=$('seek'),spans=parts.map(([n,a,b])=>{const s=document.createElement('span');s.style.flex=(b-a)+' 1 0';s.innerHTML='<b></b>';s.firstChild.textContent=innerWidth<=1000?{'Take-off':'\u00a0','Tee shot':'Tee','Second shot':'2nd','Approach':full.length>2?'3rd':'2nd','Green contours':'Green'}[n]||n:n;track.insertBefore(s,seek);return s});
+const track=$('track'),seek=$('seek'),spans=parts.map(([n,a,b])=>{const s=document.createElement('span');s.style.flex=(b-a)+' 1 0';s.innerHTML='<b></b>';s.firstChild.textContent=innerWidth<=1000?{'Take-off':'\u00a0','Tee shot':'Tee','Putts':innerWidth<=600?'Putt':'Putts','Second shot':'2nd','Approach':full.length>2?'3rd':'2nd','Green contours':'Green'}[n]||n:n;track.insertBefore(s,seek);return s});
 const icons={play:'<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>',again:'<svg viewBox="0 0 24 24"><path d="M12 4V0L6 6l6 6V7a6 6 0 1 1-6 6H3a9 9 0 1 0 9-9z"/></svg>'};
 let ic='';function btn(){const k=playing?'pause':mode==='explore'?'again':'play';if(k!==ic){ic=k;$('play').innerHTML=icons[k];$('play').setAttribute('aria-label',{play:'Play',pause:'Pause',again:'Replay flyover'}[k])}}
 const toggle=()=>{if(mode==='explore')replay();else playing=!playing};
@@ -282,7 +304,10 @@ cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;if(mode==='explor
  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)drag.zoom=clamp(drag.zoom*pd/d,.35,3);pd=d}};
 cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0};
 cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='explore'){Q.d*=Math.exp(e.deltaY*.001);bound()}else drag.zoom=clamp(drag.zoom*Math.exp(e.deltaY*.001),.35,3)},{passive:false});
-function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?62:w/h<1.2?52:44;cam.updateProjectionMatrix();res.set(w,h)}
+function size(){const w=innerWidth,h=innerHeight,ph=w<=600||h<=500;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?62:w/h<1.2?52:44;
+ // phones: centre the picture in the clear space between the header and the controls; pull back so the whole green fits
+ if(ph)cam.setViewOffset(w,h,0,Math.round((h-$('bar').getBoundingClientRect().top-$('title').getBoundingClientRect().bottom)/2),w,h);else cam.clearViewOffset();
+ cam.updateProjectionMatrix();res.set(w,h);fit=ph?clamp(Math.max(...D.green.map(p=>Math.hypot(p[0]-px,p[1]-py)))*1.03/Math.tan(cam.fov*Math.PI/360)/Math.min(cam.aspect,1)/34,1,2.1):1}
 addEventListener('resize',size);size();
 function draw(){place();props(clock);hud();labels();btn();R.render(scene,cam)}
 function loop(now){const dt=Math.min((now-last)/1000,.05);last=now;clock+=reduce?0:dt;step(dt);if(playing){t+=dt;if(t>=END){t=END;explore()}
@@ -312,7 +337,7 @@ async function photos(tok){
   if(!r.ok)throw Error(r.status===401?'Mapbox did not recognise that token. Copy the whole thing, starting with pk.':r.status===403?'This token is not allowed on this web address. Check its URL restrictions in Mapbox.':r.status===429?'Mapbox says this account has reached its limit for now.':'Mapbox answered with error '+r.status+'.');
   const im=new Image(),u=URL.createObjectURL(await r.blob());im.src=u;await im.decode();URL.revokeObjectURL(u);return[k,im]};
  (await Promise.all(['inner','mid','far'].map(get))).forEach(([k,i])=>useImage(k,i));credit(true)}
-function credit(p){const c=$('credit');c.innerHTML=(p?'<a class="mapboxgl-ctrl-logo" href="https://www.mapbox.com/" target="_blank" rel="noopener" aria-label="Mapbox"></a>':'')+'<span>'+(p?'© <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">Mapbox</a> © Maxar ':'')+'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Terrain: Crown copyright Scottish Government, SEPA and Scottish Water (2012)'+(p?' · <a href="https://apps.mapbox.com/feedback/" target="_blank" rel="noopener">Improve this map</a>':'')+'</span>'}
+function credit(p){const c=$('credit');c.innerHTML=(p?'<a class="mapboxgl-ctrl-logo" href="https://www.mapbox.com/" target="_blank" rel="noopener" aria-label="Mapbox"></a>':'')+'<span>'+(p?'© <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">Mapbox</a> © Maxar ':'')+'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> <span class="src">· Terrain: Crown copyright Scottish Government, SEPA and Scottish Water (2012)</span>'+(p?' · <a href="https://apps.mapbox.com/feedback/" target="_blank" rel="noopener">Improve this map</a>':'')+'</span>'}
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 $('aboutBtn').onclick=()=>$('about').showModal();
 const KEY='flyover-mapbox-token',store={get(){try{return localStorage.getItem(KEY)}catch{return null}},set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch{}}};
