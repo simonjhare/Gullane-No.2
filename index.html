@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #tiles{position:fixed;left:calc(16px + env(safe-area-inset-left));right:calc(16px + env(safe-area-inset-right));bottom:var(--base);display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
 #tiles button{height:46px;min-width:0;padding:0;background:var(--tile);color:var(--blue);font-weight:700;font-size:21px}#tiles button[aria-disabled=true]{background:#ffe88a}#tiles button[aria-current]{background:var(--blue);color:var(--tile);box-shadow:inset 0 0 0 3px var(--tile)}
 .mk{transform-origin:50% 100%;position:fixed;left:0;top:0;pointer-events:none;font-weight:700;font-size:16px;line-height:1;padding:4px 7px;white-space:nowrap;opacity:0;will-change:transform}.mk i{position:absolute;left:50%;top:100%;width:2px;margin-left:-1px;background:inherit;opacity:.75}
-.mk.sand{background:#f4e2b4;color:#3a2a08}.mk.water{background:#bfe4f7;color:#06324a}.mk.lz{background:var(--tile);color:var(--blue)}.mk.mid{font-size:20px}.mk.fl{border-left:7px solid var(--tile);padding-left:5px}
+.mk.sand{background:#f4e2b4;color:#3a2a08}.mk.water{background:#bfe4f7;color:#06324a}.mk.lz{background:var(--tile);color:var(--blue)}.mk.mid{font-size:20px}.mk.fl{border-left:7px solid var(--tile);padding-left:5px}.mk.lz.fl{border-left-color:var(--blue)}
 #toast{position:fixed;left:50%;bottom:calc(var(--base) + 124px);transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:700;padding:10px 16px;opacity:0;transition:opacity .25s;pointer-events:none}#toast.on{opacity:1}
 #play{width:54px;height:50px;display:grid;place-items:center}#play svg{width:22px;height:22px;fill:#fff}
 #track{position:relative;flex:1;height:50px;display:flex;gap:3px;align-items:stretch;touch-action:none;cursor:pointer;margin-right:12px}
@@ -56,6 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #credit{position:fixed;left:calc(16px + env(safe-area-inset-left));right:calc(16px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));font:13px/1.5 Arial,sans-serif;display:flex;gap:10px;align-items:center;text-shadow:0 1px 3px #000}
 #credit a{color:#fff}#credit .mapboxgl-ctrl-logo{flex:none}
 #cap{max-width:calc(100vw - 32px)}
+@media(max-width:1000px){:root{--base:calc(44px + env(safe-area-inset-bottom))}#credit{font-size:12px;line-height:1.25;bottom:calc(6px + env(safe-area-inset-bottom))}}
 @media(max-width:600px){:root{--base:calc(58px + env(safe-area-inset-bottom))}#tiles{grid-template-columns:repeat(9,minmax(0,1fr))}#tiles button{height:44px}#bar{bottom:calc(var(--base) + 97px)}#cap,#toast{bottom:calc(var(--base) + 157px)}#go,#turn{padding:0 11px}#track span b{font-size:13px}#title b{font-size:34px}#title h1{font-size:18px}#title p{font-size:14px}#cap h2{font-size:25px}#credit{font-size:12px;line-height:1.25;bottom:calc(6px + env(safe-area-inset-bottom))}#side{top:calc(84px + env(safe-area-inset-top));right:auto;left:16px}}
 </style>
 <div id="tag"></div>
@@ -71,7 +72,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 </style>
 <dialog id="about"><h2>What is real here</h2>
 <p>The ground, bushes and green contours come from an airborne laser survey with a height for every metre of ground. Contour lines are 10 cm apart. They show the overall slope, not every subtle break, and any work on the green since the survey will be missing.</p>
-<p><b>Yellow lines</b> cross the fairway where the tee shot lands and 25 yards either side. <b>Sand labels</b> give the yards to reach a bunker and to clear it, in a straight line on the flat, ignoring any rise or drop. They are measured from the back tee. Once a bunker is past the landing zone, the label has a yellow edge and is measured from the middle yellow line instead.</p>
+<p><b>Yellow lines</b> cross the fairway where the tee shot lands and 25 yards either side. <b>Sand labels</b> give the yards to reach a bunker and to clear it, in a straight line on the flat, ignoring any rise or drop. They are measured from the back tee. Once a bunker is past a landing zone, the label has a side stripe and is measured from the middle yellow line of that zone instead. The second set of yellow lines on a par 5 is measured from the first landing spot.</p>
 <p>The hole layout and bunkers are from OpenStreetMap, corrected where the aerial photo shows a bunker has changed. Mapped distances can differ a little from the card.</p>
 <p>The shots are a made-up par, with a drive of about 230 yards where the hole allows. Ball height is an estimate. Each putt is rolled over the surveyed slope at a stimp of 10.</p>
 <p>Survey: Crown copyright Scottish Government, SEPA and Scottish Water (2012). Layout: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
@@ -82,7 +83,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 <div id="err" role="alert"></div>
 <div class="row"><button id="save">Load photos</button><button class="alt" id="forget">Forget token</button><button class="alt" data-close>Use drawn turf</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>const PHOTO=true,BUILT=[1,2,3,11],BUILD="f852cab7";</script>
+<script>const PHOTO=true,BUILT=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],BUILD="2d5396bd";</script>
 <script>
 (async()=>{
 const $=i=>document.getElementById(i),asked=+(location.hash.match(/\d+/)||[])[0],HOLE_N=BUILT.includes(asked)?asked:BUILT[0];
@@ -168,7 +169,7 @@ const contours=D.contours.map(([lv,l])=>line(l.map(([x,y])=>V(x,ground(x,y)+.035
 const rim=line(D.green.map(([x,y])=>V(x,ground(x,y)+.035,-y)),{color:'#ffffff',width:2,opacity:0,order:7,bias:.001});
 const lz=D.landing.flatMap(l=>l.segs.map(s=>line(s.map(([x,y])=>V(x,ground(x,y)+.12,-y)),{color:'#ffd500',width:l.mid?5:3.4,opacity:0,order:7,bias:.0012})));
 const groups=[...new Set(D.hazards.map(h=>h.g))].map(g=>D.hazards.filter(h=>h.g===g)).filter(q=>q.length>1).map(q=>{const x=q.reduce((s,h)=>s+h.x,0)/q.length,y=q.reduce((s,h)=>s+h.y,0)/q.length;return{p:V(x,ground(x,y)+.3,-y),s:Math.min(...q.map(h=>h.a))+'\u2013'+Math.max(...q.map(h=>h.b)),c:q[0].k+(q[0].r==='l'?' fl':''),g:q[0].g,all:1}}),grouped=new Set(groups.map(g=>g.g));
-const marks=[...D.landing.map(l=>({p:V(l.at[0],ground(...l.at)+.2,-l.at[1]),s:l.d+(l.mid?' yds':''),c:'lz'+(l.mid?' mid':''),lz:1})),...D.hazards.map(h=>({p:V(h.x,ground(h.x,h.y)+.3,-h.y),s:h.a+'\u2013'+h.b,c:h.k+(h.r==='l'?' fl':''),g:h.g})),...groups].map(m=>{const e=document.createElement('div');e.className='mk '+m.c;e.textContent=m.s;const i=document.createElement('i');e.append(i);$('marks').append(e);return{...m,e,i,w:0,h:0,lift:0}});
+const marks=[...D.landing.map(l=>({p:V(l.at[0],ground(...l.at)+.2,-l.at[1]),s:l.d+(l.mid?' yds':''),c:'lz'+(l.mid?' mid':'')+(l.r==='l'?' fl':''),lz:1})),...D.hazards.map(h=>({p:V(h.x,ground(h.x,h.y)+.3,-h.y),s:h.a+'\u2013'+h.b,c:h.k+(h.r==='l'?' fl':''),g:h.g})),...groups].map(m=>{const e=document.createElement('div');e.className='mk '+m.c;e.textContent=m.s;const i=document.createElement('i');e.append(i);$('marks').append(e);return{...m,e,i,w:0,h:0,lift:0}});
 // ---- where you are, when exploring
 const ring=new THREE.Mesh(new THREE.RingGeometry(.72,1,40),new THREE.MeshBasicMaterial({color:'#0a3ca6',transparent:true,opacity:0,depthTest:false,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.renderOrder=8;ring.frustumCulled=false;scene.add(ring);
 // ---- downhill arrows
@@ -199,7 +200,7 @@ const rail=[];full.slice(0,-1).forEach((s,i)=>{const P=s.pts,A=P[0],N=P.length,n
  if(!i)rail.push([0,...on(-12,3.6,d,7)],[2,...on(-17,8,d,5)]);
  rail.push([s.t,...on(-32,22,d,2)],[s.t+1.6*q,...on(-18,30,d,4)],[s.t+3.6*q,...on(d*.2,32,d,3)],[s.t+5.6*q,...on(d*.5,30,d,2)],[s.t+7.6*q,...on(d-44,19,d,1)]);
  const tn=full[i+1].t,b=(k,h)=>[C[0]-w[0]*k,C[1]-w[1]*k,gc+h],lk=[C[0]+w[0]*e,C[1]+w[1]*e,ground(D2[0],D2[1])+3];
- rail.push([tn-1.7,...b(24,11),C[0]*.55+lk[0]*.45,C[1]*.55+lk[1]*.45,gc*.55+lk[2]*.45],[tn,...b(32,20),lk[0]*.96+C[0]*.04,lk[1]*.96+C[1]*.04,lk[2]],[tn+2,...b(20,26),...lk])});
+ rail.push([tn-1.7,...b(24,11),C[0]*.55+lk[0]*.45,C[1]*.55+lk[1]*.45,gc*.55+lk[2]*.45]);if(i===full.length-2)rail.push([tn,...b(32,20),lk[0]*.96+C[0]*.04,lk[1]*.96+C[1]*.04,lk[2]],[tn+2,...b(20,26),...lk])});
 const rs=rail.length?[1,2,3,4,5,6].map(c=>spl(c,rail)):null;
 const along=(s,u)=>{const f=clamp(u)*(s.p.length-1),i=Math.min(f|0,s.p.length-2);return s.p[i].clone().lerp(s.p[i+1],f-i)};
 const drag={yaw:0,pitch:0,zoom:1};let t=0,playing=!reduce,wasCap='',ballP=V(0,0,0),last=0,clock=0;
@@ -222,7 +223,7 @@ function explore(){if(mode==='explore')return;mode='explore';playing=false;t=END
 function replay(){mode='fly';t=0;playing=true;drag.yaw=drag.pitch=0;drag.zoom=1;$('bar').dataset.m='fly';cap.setAttribute('aria-live','polite');wasCap=''}
 window.__replay=replay;
 const slideSync=()=>{$('slide').value=nearest(Q.x,Q.y).s/LL*1000};
-$('slide').oninput=()=>{const s=$('slide').value/1000*LL;[Q.x,Q.y]=onLine(s);Q.yaw=backYaw(s)+flip*Math.PI;{const f=Math.max(20,Math.min(90,LL-s+20)),X=Q.x-Math.cos(Q.yaw)*f,Y=Q.y-Math.sin(Q.yaw)*f;Q.el=clamp(.36-Math.atan2(ground(X,Y)-ground(Q.x,Q.y),f),.16,.5)}Q.d=Math.max(Q.d,46)};
+$('slide').oninput=()=>{const s=$('slide').value/1000*LL;[Q.x,Q.y]=onLine(s);Q.yaw=backYaw(s)+flip*Math.PI;{const f=Math.max(20,Math.min(90,LL-s+20)),X=Q.x-Math.cos(Q.yaw)*f,Y=Q.y-Math.sin(Q.yaw)*f;Q.el=clamp(.3-Math.atan2(ground(X,Y)-ground(Q.x,Q.y),f),.16,.5)}Q.d=Math.max(Q.d,46)};
 $('go').onclick=explore;$('turn').onclick=()=>{flip^=1;Q.yaw+=Math.PI};
 function bound(){const n=nearest(Q.x,Q.y);if(n.b>90){Q.x=n.q[0]+(Q.x-n.q[0])*90/n.b;Q.y=n.q[1]+(Q.y-n.q[1])*90/n.b}const m=G.inner.half-15;Q.x=clamp(Q.x,-m,m);Q.y=clamp(Q.y,-m,m);Q.el=clamp(Q.el,.1,1.5);Q.d=clamp(Q.d,14,260)}
 function step(dt){bound();const k=1-Math.exp(-dt*7),a=Math.atan2(Math.sin(Q.yaw-E.yaw),Math.cos(Q.yaw-E.yaw));E.x+=(Q.x-E.x)*k;E.y+=(Q.y-E.y)*k;E.yaw+=a*k;E.el+=(Q.el-E.el)*k;E.d+=(Q.d-E.d)*k;E.z+=(ground(E.x,E.y)+1-E.z)*k;ex+=((mode==='explore'?1:0)-ex)*k}
@@ -256,7 +257,7 @@ const cap=$('cap'),tag=$('tag'),fmt=n=>Math.round(n);
 function hud(){
  const fs_=full.find((s,i)=>t>=s.t&&t<(i<full.length-1?full[i+1].t-1.2:t1-.5));let c=['','',''];const g0=D.gz;
  if(mode==='explore'){const p=Math.round(Math.hypot(E.x-px,E.y-py)/.9144),q=Math.round(Math.hypot(E.x-D.tee[0],E.y-D.tee[1])/.9144);c=[p<4?'At the pin':p+' yards to the pin',(q<4?'On the back tee.':q+' from the back tee.')+' Drag to move, pinch to zoom, twist to turn.','ex']}
- else if(t>.8&&t<T0-.4)c=['The hole','Yellow lines: landing zone.'+(D.hazards.length?(D.hazards.some(h=>h.k==='water')?' Sand and blue labels: bunkers and water,':' Sand labels: bunkers,')+' yards to reach and clear'+(D.hazards.some(h=>h.r==='l')?'. Yellow edge: measured from the landing spot':' from the tee'):' No bunkers in play on this hole'),'ex'];else
+ else if(t>.8&&t<T0-.4)c=['The hole','Yellow lines: landing zone.'+(D.hazards.length?(D.hazards.some(h=>h.k==='water')?' Sand and blue labels: bunkers and water,':' Sand labels: bunkers,')+' yards to reach and clear'+(D.hazards.some(h=>h.r==='l')?(D.par>4?'. Side stripe: measured from the last landing spot':'. Yellow edge: measured from the landing spot'):' from the tee'):' No bunkers in play on this hole'),'ex'];else
  if(fs_)c=[fs_.name,fs_.a+', '+fs_.b,''];
  else if(t>=t1&&t<t2-.3)c=['First putt',putts[0].a+', '+putts[0].b,'putt'];
  else if(t>=t2&&t<t3)c=['Second putt',putts[1].a+'. '+putts[1].b,'putt'];
@@ -265,7 +266,7 @@ function hud(){
  const v=pin.clone();v.y+=FL+.6;const yds=fmt(Math.hypot(ballP.x-pin.x,ballP.z-pin.z)/.9144);v.project(cam);const on=mode==='fly'&&v.z<1&&t<TL+6*q8&&Math.abs(v.x)<1;tag.style.opacity=on?1-ss(TL+4.5*q8,TL+5.8*q8,t):0;
  if(on){tag.textContent=(yds<1?1:yds)+' yards';tag.style.transform=`translate(${(v.x*.5+.5)*innerWidth}px,${(-v.y*.5+.5)*innerHeight-24}px) translate(-50%,-100%)`}
  parts.forEach((p,i)=>spans[i].style.setProperty('--p',clamp((t-p[1])/(p[2]-p[1]))*100+'%'));if(document.activeElement!==seek||playing)seek.value=t/END*1000;seek.setAttribute('aria-valuetext',parts.find(p=>t<=p[2])[0])}
-const track=$('track'),seek=$('seek'),spans=parts.map(([n,a,b])=>{const s=document.createElement('span');s.style.flex=(b-a)+' 1 0';s.innerHTML='<b></b>';s.firstChild.textContent=innerWidth<=600?{'Take-off':'\u00a0','Tee shot':'Tee','Second shot':'2nd','Approach':full.length>2?'3rd':'2nd','Green contours':'Green'}[n]||n:n;track.insertBefore(s,seek);return s});
+const track=$('track'),seek=$('seek'),spans=parts.map(([n,a,b])=>{const s=document.createElement('span');s.style.flex=(b-a)+' 1 0';s.innerHTML='<b></b>';s.firstChild.textContent=innerWidth<=1000?{'Take-off':'\u00a0','Tee shot':'Tee','Second shot':'2nd','Approach':full.length>2?'3rd':'2nd','Green contours':'Green'}[n]||n:n;track.insertBefore(s,seek);return s});
 const icons={play:'<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>',again:'<svg viewBox="0 0 24 24"><path d="M12 4V0L6 6l6 6V7a6 6 0 1 1-6 6H3a9 9 0 1 0 9-9z"/></svg>'};
 let ic='';function btn(){const k=playing?'pause':mode==='explore'?'again':'play';if(k!==ic){ic=k;$('play').innerHTML=icons[k];$('play').setAttribute('aria-label',{play:'Play',pause:'Pause',again:'Replay flyover'}[k])}}
 const toggle=()=>{if(mode==='explore')replay();else playing=!playing};
