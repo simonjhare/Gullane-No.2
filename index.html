@@ -101,7 +101,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 <div id="err" role="alert"></div>
 <div class="row"><button id="save">Load photos</button><button class="alt" id="forget">Forget token</button><button class="alt" data-close>Use drawn turf</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>const PHOTO=true,BUILT=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],BUILD="ab0043b2";</script>
+<script>const PHOTO=true,BUILT=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],BUILD="ab0043b2",COURSE={first:1,yards:6396,par:71,note:"Gullane No.2, 18 holes"};</script>
 <script>
 (async()=>{
 const $=i=>document.getElementById(i),asked=+(location.hash.match(/\d+/)||[])[0],HOLE_N=BUILT.includes(asked)?asked:BUILT[0];
@@ -204,7 +204,7 @@ const dot=(c,s,o,t)=>{const g=new THREE.BufferGeometry();g.setAttribute('positio
 const ball=dot('#ffffff',9,1,'.42'),bsh=dot('#04140c',12,.45,'.1');
 
 // ---- timeline
-const full=shots.filter(s=>s.k==='full'),putts=shots.filter(s=>s.k==='putt'),last_=full[full.length-1],T0=5.2,GAP=3.4;
+const full=shots.filter(s=>s.k==='full'),putts=shots.filter(s=>s.k==='putt'),last_=full[full.length-1],INTRO=HOLE_N===COURSE.first?2.8:0,T0=5.2+INTRO,GAP=3.4;
 let tc=T0;full.forEach((s,i)=>{s.t=tc;tc+=s.dur+(i<full.length-1?GAP:1.4)});const t1=tc,TL=last_.t,q8=last_.dur/8.2;putts.forEach((s,i)=>{s.t=tc;tc+=s.dur+(i?.9:.7)});const t2=putts[1].t,t3=tc,END=t3+21;
 const parts=[['Take-off',0,T0],...full.map((s,i)=>[s.name,s.t,i<full.length-1?full[i+1].t:t1]),['Putts',t1,t3],['Green contours',t3,END]];
 const from=[last_.pts[0][0],last_.pts[0][1]],L=Math.hypot(from[0]-px,from[1]-py),az0=Math.atan2(from[1]-py,from[0]-px),dh=ground(...from)-ph,hs=clamp(.45+.55*L/192);
@@ -249,7 +249,7 @@ function step(dt){bound();const k=1-Math.exp(-dt*7),a=Math.atan2(Math.sin(Q.yaw-
 function walk(){state(END);ball.visible=bsh.visible=false;look0.set(E.x,E.z,-E.y);const h=E.d*Math.cos(E.el);cam.position.set(E.x+Math.cos(E.yaw)*h,E.z+E.d*Math.sin(E.el),-(E.y+Math.sin(E.yaw)*h));cam.position.y=Math.max(cam.position.y,ground(cam.position.x,-cam.position.z)+1.8);cam.lookAt(look0);cam.updateMatrixWorld();
  full.forEach(s=>s.main.material.uniforms.op.value=.25+.65*ex);const s=E.d*.014;ring.scale.set(s,s,s);ring.position.set(E.x,ground(E.x,E.y)+.08,-E.y)}
 function place(){
- ring.material.opacity=mode==='explore'?.95*ex:0;const mv=mode==='explore'?1:ss(1,2.4,t)*(1-ss(t1-2.6,t1-1.4,t)),hv=mode==='explore'?1:Math.max(mv,ss(t3+3,t3+4.5,t));lz.forEach(l=>l.material.uniforms.op.value=mv*.95);marks.forEach(m=>m.o=m.lz?mv:hv);
+ ring.material.opacity=mode==='explore'?.95*ex:0;const mv=mode==='explore'?1:ss(1+INTRO,2.4+INTRO,t)*(1-ss(t1-2.6,t1-1.4,t)),hv=mode==='explore'?1:Math.max(mv,ss(t3+3,t3+4.5,t));lz.forEach(l=>l.material.uniforms.op.value=mv*.95);marks.forEach(m=>m.o=m.lz?mv:hv);
  if(mode==='explore')return walk();
  const s=state(t);ballP=s.bp;
  const holed=t>putts[1].t+putts[1].dur-.05;ball.visible=bsh.visible=!holed;ball.position.copy(ballP).y+=.03;bsh.position.set(ballP.x,ground(ballP.x,-ballP.z)+.05,ballP.z);bsh.material.uniforms.o.value=s.cur>=0&&shots[s.cur].k==='full'&&shots[s.cur].u<.7?.4:.15;
@@ -278,7 +278,8 @@ const phone=()=>innerWidth<=600||innerHeight<=500;
 function hud(){
  const fs_=full.find((s,i)=>t>=s.t&&t<(i<full.length-1?full[i+1].t-1.2:t1-.5));let c=['','',''];const g0=D.gz;
  if(mode==='explore'){const p=Math.round(Math.hypot(E.x-px,E.y-py)/.9144),q=Math.round(Math.hypot(E.x-D.tee[0],E.y-D.tee[1])/.9144);c=[p<4?'At the pin':p+' yards to the pin',(q<4?'On the back tee.':q+' from the back tee.')+' Drag to move, pinch to zoom, twist to turn.','ex']}
- else if(t>.8&&t<T0-.4)c=['The hole','Yellow lines: landing zone.'+(D.hazards.length?(D.hazards.some(h=>h.k==='water')?' Sand and blue labels: bunkers and water,':' Sand labels: bunkers,')+' yards to reach and clear'+(D.hazards.some(h=>h.r==='l')?(D.par>4?'. Side stripe: measured from the last landing spot':'. Yellow edge: measured from the landing spot'):' from the tee'):' No bunkers in play on this hole'),'ex'];else
+ else if(INTRO&&t>.3&&t<.8+INTRO)c=[COURSE.yards.toLocaleString('en-GB')+' yards, par '+COURSE.par,COURSE.note,'ex'];
+ else if(t>.8+INTRO&&t<T0-.4)c=['The hole','Yellow lines: landing zone.'+(D.hazards.length?(D.hazards.some(h=>h.k==='water')?' Sand and blue labels: bunkers and water,':' Sand labels: bunkers,')+' yards to reach and clear'+(D.hazards.some(h=>h.r==='l')?(D.par>4?'. Side stripe: measured from the last landing spot':'. Yellow edge: measured from the landing spot'):' from the tee'):' No bunkers in play on this hole'),'ex'];else
  if(fs_)c=[fs_.name,fs_.a+', '+fs_.b,''];
  else if(t>=t1&&t<t2-.3)c=['First putt',putts[0].a+', '+putts[0].b,'putt'];
  else if(t>=t2&&t<t3)c=['Second putt',putts[1].a+'. '+putts[1].b,'putt'];
